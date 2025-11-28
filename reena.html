@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Reena</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f0, #ffd6e8);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkleAnim 3s infinite ease-in-out;
+    opacity: 0.7;
+}
+@keyframes sparkleAnim {
+    0% { transform: scale(1) translateY(0); opacity:.7;}
+    50% { transform: scale(1.4) translateY(-20px); opacity:1;}
+    100% { transform: scale(1) translateY(0); opacity:.7;}
+}
+
+/* Floating Hello Kitty */
+.hello-kitty {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 120px;
+    animation: floatKitty 3s ease-in-out infinite;
+}
+@keyframes floatKitty {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 650px;
+    color: #fff;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Glowing name */
+h1.glow {
+    font-size: 48px;
+    font-weight: 700;
+    animation: neonGlow 2s ease-in-out infinite alternate;
+}
+@keyframes neonGlow {
+    from {text-shadow:0 0 10px #fff,0 0 20px #ff8ebc,0 0 30px #ff6aa9,0 0 40px #ff4d94;}
+    to {text-shadow:0 0 20px #fff,0 0 30px #ffc2dd,0 0 50px #ff8abf,0 0 60px #ff6ab5;}
+}
+
+button {
+    background: white;
+    color: #ff5fa8;
+    border: none;
+    padding: 15px 28px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(255,100,150,0.4);
+    font-weight: 600;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.1);
+    background: #ffe3f0;
+}
+
+/* Surprise & letter hidden initially */
+#surprise, #letterBox { display: none; }
+
+#letterText {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 15px;
+    line-height: 1.7;
+    color: #fff;
+    font-weight: 400;
+    box-shadow: 0 4px 10px rgba(255,100,150,0.4);
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    opacity: 0.9;
+    animation: floatHeart 4s linear forwards;
+}
+@keyframes floatHeart {
+    0% { transform: translateY(0) scale(0); opacity:0; }
+    10% { transform: translateY(0) scale(1); opacity:0.9; }
+    100% { transform: translateY(-180px) scale(0.6); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sparkles -->
+<div class="sparkle" style="top:15%; left:20%; animation-delay:0s;"></div>
+<div class="sparkle" style="top:45%; left:60%; animation-delay:1s;"></div>
+<div class="sparkle" style="top:75%; left:35%; animation-delay:0.5s;"></div>
+<div class="sparkle" style="top:25%; left:80%; animation-delay:1.7s;"></div>
+<div class="sparkle" style="top:55%; left:10%; animation-delay:1.3s;"></div>
+
+<!-- Floating Hello Kitty -->
+<img class="hello-kitty" src="https://i.imgur.com/B9rJq9F.png">
+
+<div class="container">
+
+<h1 class="glow">Happy Birthday, REENA 🎀</h1>
+<button onclick="revealSurprise()">Reveal Surprise 🎁</button>
+
+<div id="surprise">
+    <h1 class="glow">🎉 HAPPY 20th BIRTHDAY REENA 🎉</h1>
+    <button onclick="showLetter()">Next ➜</button>
+</div>
+
+<div id="letterBox">
+    <div id="letterText">
+        HAPPY BIRTHDAY REENA!!!!!!<br><br>
+        So urmmm 20 huh…. I hope you have a great birthday this year.<br>
+        I wish you nothing but peace and blessings always.<br>
+        You have no idea how happy I am with you every day, even if it’s online.<br>
+        I love everything about you and I hope you will always find happiness in yourself.<br>
+        Never ever feel less of yourself because whenever I’m talking or texting you,<br>
+        I only see you as my sweet princess.<br>
+        You’re really beautiful inside and outside.<br>
+        May God always bless you, Reena.<br>
+        Lots of love for you.<br>
+        I tried my best to create this website with my basic coding skills — I hope you love it.<br><br>
+        — Resh
+    </div>
+</div>
+
+</div>
+
+<script>
+// Reveal buttons
+function revealSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    spawnHearts(12);
+}
+
+function showLetter() {
+    document.getElementById("letterBox").style.display = "block";
+    spawnHearts(12);
+}
+
+// Hearts animation
+function spawnHearts(n) {
+    for(let i=0;i<n;i++){
+        setTimeout(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = (10 + Math.random()*80) + '%';
+            heart.style.background = 'url(https://i.imgur.com/Ph9xhHz.png) no-repeat center/contain';
+            document.body.appendChild(heart);
+            setTimeout(()=> heart.remove(), 4000);
+        }, i*150);
+    }
+}
+
+// Background music
+let audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'); // royalty-free example
+audio.loop = true;
+audio.volume = 0.15;
+audio.play().catch(()=>{}); // avoid autoplay errors
+</script>
+
+</body>
+</html>
